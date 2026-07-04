@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/firebase/firebase-blueprint/main/schema.json",
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "collections": {
+      "users": {
+        "rules": {
+          "read": "request.auth != null && (request.auth.uid == document || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')",
+          "write": "request.auth != null && request.auth.uid == document"
+        },
+        "schema": {
+          "email": { "type": "string" },
+          "role": { "type": "string", "enum": ["user", "admin"] },
+          "subscriptionPlan": { "type": "string", "enum": ["free", "pro"] },
+          "usageCount": { "type": "number", "optional": true },
+          "lastUsageDate": { "type": "string", "optional": true }
+        }
+      }
+    }
+  }
+}
